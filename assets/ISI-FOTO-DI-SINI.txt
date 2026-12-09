@@ -1,0 +1,4 @@
+Letakkan file gambar di folder ini dengan nama persis:
+- logo-unpab.png  (logo UNPAB, tampil di halaman depan)
+- lokasi.jpg      (foto Science Techno Park Al-Amin, tampil di halaman depan dan Beranda)
+Jika file belum ada, halaman menampilkan kotak kosong berlabel.

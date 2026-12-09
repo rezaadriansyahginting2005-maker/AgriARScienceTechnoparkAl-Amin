@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f2d1f" />
+    <title>AgriAR — Beranda</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script
+      type="module"
+      src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
+    ></script>
+    <script src="https://unpkg.com/html5-qrcode" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <a class="brand" href="index.html">AgriAR</a>
+        <nav>
+          <button id="n-beranda" class="on">Beranda</button
+          ><button id="n-pindai">Pindai QR Code</button
+          ><button id="n-katalog">Katalog</button>
+        </nav>
+      </header>
+      <main>
+        <div id="v-beranda">
+          <div class="intro">
+            <small>Universitas Pembangunan Panca Budi, Medan</small>
+            <h1>Science Techno Park Al-Amin</h1>
+            <p>
+              Kawasan riset terapan, inovasi teknologi, dan kewirausahaan yang
+              mempertemukan akademisi, industri, dan masyarakat.
+            </p>
+            <button class="go" id="mulai">Lihat alat pertanian</button>
+          </div>
+          <div class="ph wide" data-label="Foto lokasi">
+            <img
+              src="assets/lokasi.jpeg"
+              alt="Science Techno Park Al-Amin"
+              onerror="this.remove()"
+            />
+          </div>
+          <section>
+            <h2>Profil lokasi</h2>
+            <p>
+              Science Techno Park Al-Amin adalah kawasan yang diresmikan oleh
+              Universitas Pembangunan Panca Budi (UNPAB) Medan pada 2026 sebagai
+              bagian dari upaya kampus mengembangkan inovasi di bidang
+              pembelajaran. Kawasan ini dirancang menjadi laboratorium terbuka
+              (<i>living laboratory</i>) tempat mahasiswa menerapkan ilmu secara
+              langsung.
+            </p>
+            <p>
+              Di sini berlangsung pengembangan riset terapan, inovasi teknologi,
+              dan kewirausahaan, serta kerja sama antara akademisi, industri,
+              dan masyarakat. Menurut Rektor UNPAB, Dr. H. Muhammad Isa
+              Indrawan, SE, MM, kawasan ini menjadi wujud komitmen kampus
+              menjawab tantangan transformasi digital dan pembangunan
+              berkelanjutan.
+            </p>
+            <p class="src" style="margin-top: 12px">
+              Sumber:
+              <a
+                target="_blank"
+                rel="noopener"
+                href="https://analisadaily.com/berita/baca/2026/08/24/1076913/usia-69-tahun-unpab-wisuda-1-815-lulusan-kembangkan-science-techno-park-al-amin/"
+                >Analisadaily.com, 24 Agustus 2026</a
+              >
+            </p>
+          </section>
+        </div>
+
+        <div id="v-pindai" hidden>
+          <h2 style="font-size: 24px">Pindai QR Code</h2>
+          <p style="color: var(--muted); margin: 6px 0 0">
+            Arahkan kamera ke QR Code alat, atau ketik kodenya.
+          </p>
+          <div class="row">
+            <button class="pri" id="scan">Buka kamera</button>
+            <button class="sec" id="stop" hidden>Tutup kamera</button>
+            <input
+              id="code"
+              placeholder="Contoh: CANGKUL001"
+              autocomplete="off"
+              aria-label="Kode alat"
+            />
+            <button class="sec" id="cari">Cari</button>
+          </div>
+          <div id="reader"></div>
+          <p class="msg" id="msg" role="status"></p>
+        </div>
+
+        <div id="v-katalog" hidden>
+          <h2 style="font-size: 24px">Katalog alat</h2>
+          <p style="color: var(--muted); margin: 6px 0 0">
+            Pilih alat untuk melihat fungsi, cara penggunaan, dan model 3D.
+          </p>
+          <div class="tools" id="tools"></div>
+        </div>
+
+        <div id="detail" hidden>
+          <h3 id="d-name"></h3>
+          <div class="code" id="d-code"></div>
+          <div style="position: relative; margin-top: 12px">
+            <model-viewer
+              id="mv"
+              camera-controls
+              touch-action="pan-y"
+              ar
+              ar-modes="scene-viewer webxr quick-look"
+              ar-scale="auto"
+              shadow-intensity="1"
+              environment-image="neutral"
+            >
+              <button slot="ar-button" class="ar">Lihat dengan AR</button>
+            </model-viewer>
+          </div>
+          <div class="cols">
+            <div><b>Fungsi</b><span id="d-func"></span></div>
+            <div><b>Cara penggunaan</b><span id="d-use"></span></div>
+          </div>
+          <p class="src" id="d-src" style="margin-top: 12px"></p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
